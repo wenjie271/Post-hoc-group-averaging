@@ -56,8 +56,9 @@ Each task uses exactly 10 allowed features. With `Re=rho*V*ell/mu`,
 - Regression: `F0 * Re**k * q**j`, for `k=-2,-1,0,1,2` and `j=0,1`.
 - Classification: `Re**k`, for `k=-4,-3,...,5`.
 
-These sets can represent the true force and classification logit. The paper's
-table values have not been regenerated with these feature sets.
+These sets can represent the true force and classification logit. Tables 2, 6,
+and 7 have been regenerated with these feature sets using the full settings
+described below.
 
 Training uses fixed units or random unit factors between 0.1 and 10.
 Tests also include larger shifts, with factors between 0.01 and 100.
