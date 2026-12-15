@@ -1,0 +1,11 @@
+.venv*/
+__pycache__/
+*.py[cod]
+results/
+results_quick/
+datasets/
+checkpoints/
+*.npz
+*.npy
+*.pt
+*.h5

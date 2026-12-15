@@ -38,47 +38,27 @@ def sigmoid(logits):
     return result
 
 
-def drag_force(n, generator, *, ood=False, noise=0.01):
-    """Generate force data with inputs rho, mu, V, A, ell.
-
-    These are density, viscosity, speed, area, and length. Return true forces
-    (y_star), noisy training targets (y_observed), and Re and q=A/ell**2.
-    Set ood=True to sample Re and q outside their training ranges.
-    """
+def drag_force(n, generator):
+    """Draw true forces for testing and noisy forces for training and validation."""
     rho, V, ell = 10.0 ** generator.uniform(-0.5, 0.5, size=(3, n))
-    if ood:
-        sides = generator.integers(0, 2, size=(2, n))
-        log_re = np.where(sides[0] == 0, generator.uniform(-1.5, -1.0, n), generator.uniform(1.0, 1.5, n))
-        log_q = np.where(sides[1] == 0, generator.uniform(-0.7, -0.4, n), generator.uniform(0.4, 0.7, n))
-    else:
-        log_re = generator.uniform(-0.75, 0.75, n)
-        log_q = generator.uniform(-0.3, 0.3, n)
-    Re, q = 10.0**log_re, 10.0**log_q
+    Re = 10.0 ** generator.uniform(-0.75, 0.75, n)
+    q = 10.0 ** generator.uniform(-0.3, 0.3, n)
     mu, A = rho * V * ell / Re, q * ell**2
     X = np.column_stack((rho, mu, V, A, ell))
     y_star = rho * V**2 * A * (0.7 + 0.2 * Re + 0.15 / Re)
-    y_observed = y_star * (1 + noise * generator.normal(size=n))
-    return dict(X=X, y_star=y_star, y_observed=y_observed, Re=Re, q=q)
+    y_observed = y_star * (1 + 0.01 * generator.normal(size=n))
+    return dict(X=X, y_star=y_star, y_observed=y_observed)
 
 
-def reynolds(n, generator, *, ood=False):
-    """Generate binary labels and true logits from the Reynolds number Re.
-
-    Input columns: density rho, viscosity mu, speed V, length ell.
-    Set ood=True to sample Re outside its training range.
-    """
+def reynolds(n, generator):
+    """Generate binary labels and true logits from the Reynolds number."""
     rho, V, ell = 10.0 ** generator.uniform(-0.5, 0.5, size=(3, n))
-    if ood:
-        side = generator.integers(0, 2, n)
-        log_re = np.where(side == 0, generator.uniform(-1.5, -1.0, n), generator.uniform(1.0, 1.5, n))
-    else:
-        log_re = generator.uniform(-0.75, 0.75, n)
-    Re = 10.0**log_re
+    Re = 10.0 ** generator.uniform(-0.75, 0.75, n)
     mu = rho * V * ell / Re
     X = np.column_stack((rho, mu, V, ell))
     logits_star = 2.5 * (Re - 1 / Re)
     labels = generator.binomial(1, sigmoid(logits_star), size=n)
-    return dict(X=X, logits_star=logits_star, labels=labels, Re=Re)
+    return dict(X=X, logits_star=logits_star, labels=labels)
 
 
 GENERATORS = {"regression": drag_force, "classification": reynolds}

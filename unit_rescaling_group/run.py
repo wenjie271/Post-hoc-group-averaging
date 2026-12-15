@@ -1,4 +1,4 @@
-"""Run the unit-rescaling studies from Tables 2, 6, and 7."""
+"""Run the unit-rescaling studies from Tables 4 and 11–13."""
 
 import argparse
 import csv
@@ -103,7 +103,7 @@ def evaluate(models, penalties, tests, study, task, seed, training_units, U, v, 
 
 
 def prediction_study(study, seeds, quick=False):
-    """Compare the five methods (Table 2) or vary training and feature counts (Table 7)."""
+    """Compare the five methods (Table 4) or vary training and feature counts (Tables 12–13)."""
     compare_methods = study == "compare-methods"
     tasks = ("regression", "classification") if compare_methods else ("regression",)
     sizes = [2000] if compare_methods else [50, 100, 300, 1000, 3000]
@@ -134,7 +134,7 @@ def prediction_study(study, seeds, quick=False):
 
 
 def check_projection(seeds, quick=False):
-    """Compare numerical averaging with exact coefficient filtering (Table 6)."""
+    """Compare numerical averaging with exact coefficient filtering (Table 11)."""
     rows = []
     train_rows, validation_rows, test_rows, evaluation_rows = 2000, 2000, 10000, 512
     counts, replicas = [2, 4, 8, 16, 32, 64, 128, 256], 3
@@ -209,14 +209,14 @@ def write_csv(path, rows):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", choices=["compare-methods", "check-projection", "vary-size"],
-                        help="compare methods (Table 2), check numerical projection (Table 6), "
-                             "or vary training size and feature count (Table 7)")
+                        help="compare methods (Table 4), check numerical projection (Table 11), "
+                             "or vary training size and feature count (Tables 12–13)")
     parser.add_argument("--quick", action="store_true", help="run a small test instead of the full experiment")
     parser.add_argument("--seeds", type=int,
-                        help="number of seeds (default: 5 for check-projection, 10 otherwise; 1 for --quick)")
+                        help="number of seeds (default: 10, or 1 for --quick)")
     parser.add_argument("--output", type=Path, help="folder for rows.csv and summary.csv (default: results/STUDY)")
     args = parser.parse_args()
-    seeds = args.seeds if args.seeds is not None else (1 if args.quick else (5 if args.study == "check-projection" else 10))
+    seeds = args.seeds if args.seeds is not None else (1 if args.quick else 10)
     if seeds < 1:
         parser.error("--seeds must be positive")
     output = args.output or Path("results") / (args.study + ("_quick" if args.quick else ""))

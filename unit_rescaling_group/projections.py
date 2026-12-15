@@ -4,7 +4,7 @@ from itertools import combinations, product
 
 import numpy as np
 
-from features import allowed, change_units, output_factor
+from features import allowed
 from models import fit_linear
 
 
@@ -30,23 +30,12 @@ def empirical_l2(Phi, coefficients, mask):
 
 
 def frame_sections(U):
-    """Choose the four input triples used for frame averaging in Eq. (20)."""
-    return [pivot for pivot in combinations(range(U.shape[1]), U.shape[0])
-            if abs(round(np.linalg.det(U[:, pivot]))) == 1]
-
-
-def frame_average(forward, X, U, v):
-    """Set each chosen triple to one, predict, convert back, and average."""
-    predictions = []
-    for pivot in frame_sections(U):
-        log_g = np.log(X[:, pivot]) @ np.linalg.inv(U[:, pivot])
-        g = np.exp(log_g)
-        predictions.append(output_factor(v, g) * forward(change_units(X, U, g)))
-    return np.mean(predictions, axis=0)
+    """Take all four triples of rho, mu, V and ell, excluding area."""
+    return list(combinations((0, 1, 2, U.shape[1] - 1), 3))
 
 
 def frame_polynomial(coefficients, exponents, U, v):
-    """Return monomials and coefficients for the same frame average."""
+    """Average the transformed monomials over the four pivots."""
     sections = frame_sections(U)
     combined = {}
     for pivot in sections:
