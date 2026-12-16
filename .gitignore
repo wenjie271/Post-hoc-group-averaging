@@ -9,3 +9,14 @@ checkpoints/
 *.npy
 *.pt
 *.h5
+
+!chaotic_relativistic_dynamics/results/
+!chaotic_relativistic_dynamics/results/*.npz
+!chaotic_relativistic_dynamics/models/*.pt
+
+# Shipped result files: step 3 / production.py and the notebooks read them
+!chaotic_relativistic_dynamics/results/
+!chaotic_relativistic_dynamics/results/*.npz
+!chaotic_relativistic_dynamics/models/*.pt
+!compact_group_averaging/src/group_averaging/the_well_errors/**/*.pt
+!compact_group_averaging/src/group_averaging/the_well_errors/**/*.npz

@@ -1,0 +1,35 @@
+{
+  "k": 8,
+  "scale_X": 1.9172712297316983,
+  "scale_P": 1.7651107209512147,
+  "scale_dX": 0.17637420902374826,
+  "scale_dP": 0.23734999202725918,
+  "spatial_dim": 1,
+  "dtau_sample": 0.1,
+  "Omega": 1.0,
+  "M": 1.0,
+  "b": 1.0,
+  "lam": 1.0,
+  "kap": 0.3,
+  "n_train_trajectories": 1400,
+  "model_name": "residual_mlp",
+  "model_kwargs": {
+    "k": 8,
+    "hidden_sizes": [
+      128,
+      128,
+      128
+    ],
+    "D": 1,
+    "activation": "relu"
+  },
+  "best_val_loss": 7.600307571131593e-06,
+  "epochs": 100,
+  "batch_size": 1024,
+  "lr": 0.002,
+  "seed": 666,
+  "schedule": "cosine",
+  "weight_decay": 0.0,
+  "warmup_steps": 1000,
+  "n_params": 39812
+}

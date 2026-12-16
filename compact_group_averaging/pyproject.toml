@@ -1,0 +1,14 @@
+[project]
+name = "group-averaging"
+version = "0.1.0"
+description = "Group averaging of pretrained The Well surrogates: the computations of arXiv:2511.09573"
+readme = "README.md"
+authors = [
+    { name = "vfoit", email = "180596069+vfoit@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "the-well[benchmark]>=1.2.0",
+]
